@@ -41,7 +41,7 @@ internal static class TypeExtensions
             if (relation is not null)
                 relationStack.Push(relation);
 
-            var property = type.GetProperty(nameof(Record424<Record424>.Sequence));
+            var property = type.GetProperty(nameof(Record424<>.Sequence));
 
             if (property is null)
                 return;
@@ -55,7 +55,7 @@ internal static class TypeExtensions
         Supplement supplement,
         [NotNullWhen(true)] out KeyInfo? info)
     {
-        var id = type.GetCustomAttributes<IdAttribute>().BySupplement(supplement);
+        var id = type.GetCustomAttributes<IdAttribute>().Where(x => x is not PortAttribute).BySupplement(supplement);
 
         if (id is null)
         {

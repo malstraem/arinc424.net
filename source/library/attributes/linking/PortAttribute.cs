@@ -17,7 +17,7 @@ internal class PortAttribute(int left, int right) : LinkAttribute(left, right)
         IcaoAttribute? icao,
         PortAttribute? port)
     {
-        /* will never be thrown if the integrity tests pass */
+        // will never be thrown if the integrity tests pass
         icao = property.GetCustomAttributes<IcaoAttribute>().BySupplement(supplement) ?? icao
             ?? throw new Exception($"No '{nameof(IcaoAttribute)}' was found for {typeof(R).Name}.{property.Name} property.");
 

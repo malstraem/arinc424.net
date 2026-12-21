@@ -3,6 +3,8 @@ using System.Reflection;
 
 namespace Arinc424;
 
+#pragma warning disable IDE0074
+
 internal static class MemberExtensions
 {
     internal static bool TryAttribute<R, A>(
@@ -37,5 +39,10 @@ internal static class MemberExtensions
 
     internal static A? BySupplement<A>(this IEnumerable<A> attributes, Supplement supplement)
         where A : SupplementAttribute
-            => attributes.TakeWhile(x => x.Start <= supplement).LastOrDefault();
+    {
+        var attribute = attributes.FirstOrDefault(x => x.Start >= supplement)
+            ?? attributes.LastOrDefault(x => x.Start < supplement && x.End >= supplement);
+
+        return attribute;
+    }
 }

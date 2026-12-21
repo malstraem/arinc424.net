@@ -73,6 +73,7 @@ public abstract class PathPoint : Fix
     </summary>
     <remarks>See section 5.265 and 5.266.</remarks>*/
     [Field(103, 109)]
+    [Decode<ThresholdHeightConverter, Altitude>]
     public Altitude ThresholdHeight { get; set; }
 
     /**<summary>

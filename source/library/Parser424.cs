@@ -8,6 +8,8 @@ using Building;
 
 internal class Parser424
 {
+    private const int StringLength = 132;
+
     private readonly Dictionary<Section, Queue<string>> records = [];
 
     private readonly Meta424 meta;
@@ -34,7 +36,7 @@ internal class Parser424
 
         bool TryEnqueue(string @string)
         {
-            if (@string.Length < 132)
+            if (@string.Length < StringLength)
                 return false;
 
             foreach (var section in sections)

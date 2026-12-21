@@ -35,11 +35,12 @@ public class RecordRegressionTests : BaseTests
     [Arguments("worldwide", Supplement.V18)]
     [Arguments("faa-07.08.25", Supplement.V18)]
     [Arguments("supplement-18", Supplement.V18)]
+    [Arguments("private/2612Av20 (CAI)", Supplement.V20)]
     public async Task CheckRegression(string file, Supplement supplement)
     {
         string[] strings = File.ReadAllLines($"{Cases}{file}");
 
-        var data = Data424.Create(meta[supplement], strings, out _, out var invalid);
+        var data = Data424.Create(meta[supplement], strings, out var skipped, out var invalid);
 
         var regression = JsonSerializer.Deserialize<Regression>(File.ReadAllText($"{Regressions}{file}.json"), options)!;
 

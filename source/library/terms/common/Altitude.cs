@@ -4,7 +4,6 @@ namespace Arinc424;
 Various altitudes according to the specification.
 </summary>*/
 [Decode<AltitudeConverter, Altitude>]
-[Decode<ThresholdHeightConverter, Altitude, Ground.PathPoint>]
 [DebuggerDisplay($"{{{nameof(Value)}}}, {{{nameof(Unit)}}}")]
 public readonly struct Altitude(float value, AltitudeUnit unit)
 {

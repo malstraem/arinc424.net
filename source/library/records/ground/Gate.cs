@@ -6,7 +6,7 @@ namespace Arinc424.Ground;
 <remarks>See section 4.1.8.1.</remarks>*/
 [Section('P', 'B', subInd: 13)]
 
-[Port(7, 10), Icao(11, 12), Continuous]
+[Port(7, 10), Icao(11, 12), Id(14, 18), Continuous]
 
 [DebuggerDisplay($"{{{nameof(Identifier)},nq}}, {nameof(Port)} - {{{nameof(Port)}}}")]
 public class Gate : Fix, INamed
