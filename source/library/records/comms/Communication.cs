@@ -1,11 +1,12 @@
 namespace Arinc424.Comms;
 
-[Continuous(Start = Supplement.V19)]
-public abstract class Communication<TTransmitter>
-    : Record424<TTransmitter>
-        where TTransmitter : Transmitter
+using static Supplement;
+
+[Continuous(Start = V19)]
+public abstract class Communication<T> : Record424<T>
+    where T : Transmitter
 {
     /// <inheritdoc cref="Terms.CommClass"/>
-    [Field(16, 19, Start = Supplement.V19)]
+    [Field(16, 19, Start = V19)]
     public Terms.CommClass Class { get; set; }
 }

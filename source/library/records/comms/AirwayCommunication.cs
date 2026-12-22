@@ -1,15 +1,18 @@
 namespace Arinc424.Comms;
 
+using static Supplement;
+
 using Processing;
 
 /**<summary>
 <c>Enroute Communications</c> primary record sequence.
 </summary>
 <remarks>See section 4.1.23.1.</remarks>*/
-[Section('E', 'V'), Continuous(56, End = Supplement.V19)]
+[Section('E', 'V'), Continuous(56, End = V18)]
 
-[Pipe<Sequence<AirwayCommunication, AirwayTransmitter>>(Start = Supplement.V19)]
-[Pipe<CommWrapBeforeV19<AirwayCommunication, AirwayTransmitter>>(End = Supplement.V19)]
+[Pipe<CommWrapBeforeV19<AirwayCommunication, AirwayTransmitter>>(End = V18)]
+
+[Pipe<Sequence<AirwayCommunication, AirwayTransmitter>>(Start = V19)]
 public class AirwayCommunication : Communication<AirwayTransmitter>
 {
     /// <summary><c>FIR/RDO Identifier (FIR/RDO)</c> field.</summary>
