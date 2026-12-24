@@ -15,7 +15,7 @@ internal abstract class DecodeAttribute<T> : DecodeAttribute
 }
 
 /**<inheritdoc/>
-<typeparam name="C">Associated <see cref="IStringConverter{TType}"/>.</typeparam>
+<typeparam name="C">Associated <see cref="IStringConverter{T}"/>.</typeparam>
 <typeparam name="T"><inheritdoc/></typeparam>*/
 [AttributeUsage(AttributeTargets.Struct
               | AttributeTargets.Class
@@ -30,7 +30,7 @@ internal class DecodeAttribute<C, T> : DecodeAttribute<T>
 }
 
 /**<inheritdoc/>
-<typeparam name="C">Associated <see cref="IStringConverter{TType}"/>.</typeparam>
+<typeparam name="C">Associated <see cref="IStringConverter{T}"/>.</typeparam>
 <typeparam name="T"><inheritdoc/></typeparam>
 <typeparam name="R">The target record type for which the attribute applies.</typeparam>*/
 internal sealed class DecodeAttribute<C, T, R> : DecodeAttribute<C, T>

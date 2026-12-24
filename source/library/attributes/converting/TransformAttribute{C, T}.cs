@@ -15,7 +15,7 @@ internal abstract class TransformAttribute<T> : TransformAttribute
 }
 
 /**<inheritdoc/>
-<typeparam name="C">Associated <see cref="ICharConverter{TType}"/>.</typeparam>
+<typeparam name="C">Associated <see cref="ICharConverter{T}"/>.</typeparam>
 <typeparam name="T"><inheritdoc/></typeparam>*/
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Enum, AllowMultiple = true)]
 internal sealed class TransformAttribute<C, T> : TransformAttribute<T>
