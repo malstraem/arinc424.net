@@ -4,9 +4,8 @@ namespace Arinc424.Airspace;
 Field of <c>Controlled Airspace</c> and <c>Restrictive Airspace</c>.
 </summary>*/
 [Continuous(25)]
-public abstract class Space<V>
-    : Record424<V>, IIcao, INamed
-        where V : Volume
+public abstract class Space<V> : Record424<V>, IIcao, INamed
+    where V : Volume
 {
     [Field(7, 8)]
     public Icao Icao { get; set; }

@@ -23,6 +23,7 @@ dotnet_diagnostic.ca1051.severity = none
 dotnet_diagnostic.ca1070.severity = warning
 dotnet_diagnostic.ca1707.severity = warning
 
+dotnet_diagnostic.cs1587.severity = none
 dotnet_diagnostic.cs1591.severity = none
 
 dotnet_diagnostic.ide0055.severity = warning

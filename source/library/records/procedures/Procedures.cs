@@ -1,7 +1,7 @@
 namespace Arinc424.Procedures;
 
-using Processing;
 using Ground;
+using Processing;
 
 /**<summary>
 Multiple <c>Airport</c> and <c>Heliport STAR</c>

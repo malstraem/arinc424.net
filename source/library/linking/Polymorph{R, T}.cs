@@ -41,7 +41,7 @@ internal sealed class Polymorph<R, T>(PropertyInfo property, TypeAttribute typeA
 
         if (section.IsWhiteSpace() && source[info.Id].IsWhiteSpace())
         {
-            if (nullState == NullabilityState.NotNull)
+            if (@null == NullabilityState.NotNull)
             {
                 diagnostic = Bad(LinkError.Null, record, section);
                 return false;
@@ -50,7 +50,7 @@ internal sealed class Polymorph<R, T>(PropertyInfo property, TypeAttribute typeA
             return true;
         }
 
-        if (!meta.TryType(section, out var type, out var primary))
+        if (!meta.TryGetType(section, out var type, out var primary))
         {
             diagnostic = Bad(LinkError.WrongType, record, section, type);
             return false;

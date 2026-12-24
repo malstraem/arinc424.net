@@ -4,7 +4,6 @@ using static Procedures.Terms.ApproachTypes;
 
 using Procedures.Terms;
 
-
 /**<summary>
 Supplement 23 introduce breaking changes by replacing the meaning of 'Y'.
 </summary>*/

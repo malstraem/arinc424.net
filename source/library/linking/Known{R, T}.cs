@@ -4,13 +4,15 @@ using System.Runtime.CompilerServices;
 
 namespace Arinc424.Linking;
 
-internal sealed class Known<R, T>(PropertyInfo property, KeyInfo info) : Link<R>(property, info)
+internal sealed class Known<R, T>(PropertyInfo property, KeyInfo info, bool isPolymorph) : Link<R>(property, info, isPolymorph)
     where R : Record424
-    where T : class
+    where T : Record424
 {
+    private readonly Type type = typeof(T);
+
     private readonly Action<R, T> set = property.GetSetMethod()!.CreateDelegate<Action<R, T>>();
 
-    private BadKnown Bad(LinkError error, R record, Type type, string? key = null) => new()
+    private BadKnown Bad(LinkError error, R record, string? key = null) => new()
     {
         Info = info,
         Property = property,
@@ -26,29 +28,26 @@ internal sealed class Known<R, T>(PropertyInfo property, KeyInfo info) : Link<R>
         Meta424 meta,
         [NotNullWhen(false)] out Diagnostic? diagnostic)
     {
-        var type = property.PropertyType;
-
-        var primary = meta.Keys[type]; /* guarantee by design */
+        var primary = meta.Keys[type]; /// guarantee by design
 
         if (!info.TryGetKey(record.Source!, primary, out string? key))
         {
-            if (nullState == NullabilityState.NotNull)
+            if (@null == NullabilityState.NotNull)
             {
-                diagnostic = Bad(LinkError.Null, record, type);
+                diagnostic = Bad(LinkError.Null, record);
                 return false;
             }
             diagnostic = null;
             return true;
         }
 
-        if (unique.TryGetRecords(type, out var records)
-            && records.TryGetValue(key, out var referenced))
+        if (unique.TryGetRecords(type, out var records) && records.TryGetValue(key, out var @ref))
         {
-            set(record, Unsafe.As<T>(referenced)); /* guarantee by design */
+            set(record, Unsafe.As<T>(@ref)); /// guarantee by design
             diagnostic = null;
             return true;
         }
-        diagnostic = Bad(LinkError.KeyNotFound, record, type, key);
+        diagnostic = Bad(LinkError.KeyNotFound, record, key);
         return false;
     }
 }

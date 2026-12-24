@@ -1,7 +1,7 @@
 namespace Arinc424;
 
 /**<summary>
-An entity with <c>Multiple Code(MULTI CD)</c>.
+An entity with <c>Multiple Code (MULTI CD)</c>.
 </summary>*/
 internal interface IMultiple
 {

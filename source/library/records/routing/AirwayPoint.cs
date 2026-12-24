@@ -1,6 +1,9 @@
 namespace Arinc424.Routing;
 
+using Navigation;
 using Processing;
+
+using static Supplement;
 
 /**<summary>
 Fields of <c>Enroute Airways</c> primary record.
@@ -46,8 +49,12 @@ public class AirwayPoint : Record424, ISequenced
     [Character(50)]
     public Bool HasRestrictions { get; set; }
 
-    [Known(51, 54), Icao(55, 56)]
-    public Navigation.Omnidirect? Recommended { get; set; }
+    [Icao(55, 56)]
+
+    [Known<Omnidirect>(51, 54, End = V22)]
+
+    [Type(60, 61, Start = V23), Polymorph(51, 54, Start = V23)]
+    public Navaid? Recommended { get; set; }
 
     /// <include file='Comments.xml' path="doc/member[@name='RNP']/*"/>
     [Field(57, 59), Performance]
@@ -88,6 +95,10 @@ public class AirwayPoint : Record424, ISequenced
     /// <include file='Comments.xml' path="doc/member[@name='MaximumAltitude']/*"/>
     [Field(94, 98)]
     public Altitude Maximum { get; set; }
+
+    /// <include file='Comments.xml' path="doc/member[@name='MaximumAltitude']/*"/>
+    [Field(116, 120, Start = V23)]
+    public Altitude Maximum2 { get; set; }
 
     /**<summary>
     <c>Fixed Radius Transition Indicator (FIXED RAD IND)</c> field.

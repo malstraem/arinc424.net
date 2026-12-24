@@ -14,9 +14,9 @@ internal class Continuations
 
     private FrozenDictionary<ContinuationAttribute, PropertyInfo> properties;
 #pragma warning restore CS8618
-    internal static Continuations? Create(Type low, Type top, Supplement supplement)
+    internal static Continuations? Create(Type low, Type top, Supplement supp)
     {
-        var continuous = top.GetCustomAttributes<ContinuousAttribute>().BySupplement(supplement);
+        var continuous = top.GetAttributeBy<ContinuousAttribute>(supp);
 
         if (continuous is null)
             return null;
@@ -35,7 +35,7 @@ internal class Continuations
                 .GetCustomAttribute<ContinuationAttribute>()!;
 
             types[continuation] = ContinueType
-                .Create((properties[continuation] = property).PropertyType.GetElementType()!, supplement);
+                .Create((properties[continuation] = property).PropertyType.GetElementType()!, supp);
 
             continuations[continuation] = [];
         }

@@ -100,7 +100,7 @@ public class Meta424
     </summary>*/
     private static void FillBaseInfo
     (
-        Supplement supplement,
+        Supplement supp,
         Dictionary<Type, KeyInfo> keyInfo,
         Dictionary<Type, BaseType> typeInfo)
     {
@@ -138,15 +138,15 @@ public class Meta424
         {
             List<SectionAttribute> sections = [];
 
-            if (type.TryKeyInfo(supplement, out var key))
+            if (type.TryKeyInfo(supp, out var key))
                 keyInfo[type] = key;
 
             foreach (var info in inherited)
                 sections.AddRange(info.Sections);
 
-            var composition = type.Decompose(supplement, out var relations, out _);
+            var composition = type.Decompose(supp, out var relations, out _);
 
-            if (relations is null) /* never been thrown if integrity tests pass */
+            if (relations is null) /// will never be thrown if integrity tests are passed
                 throw new InvalidOperationException();
 
             typeInfo[type] = new BaseType(composition, [.. sections], relations);
@@ -154,10 +154,10 @@ public class Meta424
     }
 
     /**<summary>
-    Creates metadata using target <paramref name="supplement"/>.
+    Creates metadata using target <see cref="Supplement"/>.
     </summary>
     <returns>Runtime compiled metadata.</returns>*/
-    public static Meta424 Create(Supplement supplement)
+    public static Meta424 Create(Supplement supp)
     {
         Dictionary<Type, KeyInfo> keys = [];
         Dictionary<Type, BaseType> @base = [];
@@ -169,21 +169,21 @@ public class Meta424
 
         foreach (var attribute in attributes)
         {
-            var recordInfo = attribute.GetType(supplement);
+            var recordInfo = attribute.GetType(supp);
 
             foreach (var section in recordInfo.Sections)
             {
                 info.Add(section.Value, recordInfo);
                 types.Add(section.Value, recordInfo.Top);
             }
-            // types with multiple sections will be stored once
+            /// types with multiple sections will be stored once
             _ = @base.TryAdd(recordInfo.Top, recordInfo);
 
-            if (recordInfo.Top.TryKeyInfo(supplement, out var primary))
+            if (recordInfo.Top.TryKeyInfo(supp, out var primary))
                 keys[recordInfo.Top] = primary;
         }
 
-        FillBaseInfo(supplement, keys, @base);
+        FillBaseInfo(supp, keys, @base);
 
         return new Meta424()
         {
@@ -195,7 +195,7 @@ public class Meta424
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    internal bool TryType(Section section, [NotNullWhen(true)] out Type? type, [NotNullWhen(true)] out KeyInfo? primary)
+    internal bool TryGetType(Section section, [NotNullWhen(true)] out Type? type, [NotNullWhen(true)] out KeyInfo? primary)
     {
         if (!sections.TryGetValue(section, out type))
         {

@@ -3,11 +3,13 @@ using System.Reflection;
 
 namespace Arinc424;
 
+#pragma warning disable IDE0074
+
 internal static class MemberExtensions
 {
     internal static bool TryAttribute<R, A>(
         this MemberInfo member,
-        Supplement supplement,
+        Supplement supp,
         [NotNullWhen(true)] out A? chosen
     )
         where R : Record424
@@ -30,12 +32,21 @@ internal static class MemberExtensions
             else if (!attribute.IsTarget)
                 nontarget.Add(attribute);
         }
-        chosen = (target is [] ? nontarget : target).BySupplement(supplement);
+        chosen = (target is [] ? nontarget : target).BySupplement(supp);
 
         return chosen is not null;
     }
 
-    internal static A? BySupplement<A>(this IEnumerable<A> attributes, Supplement supplement)
+    internal static A? BySupplement<A>(this IEnumerable<A> attributes, Supplement supp)
         where A : SupplementAttribute
-            => attributes.TakeWhile(x => x.Start <= supplement).LastOrDefault();
+    {
+        var attribute = attributes.FirstOrDefault(x => x.Start >= supp)
+                     ?? attributes.LastOrDefault(x => x.Start < supp && x.End >= supp);
+
+        return attribute;
+    }
+
+    internal static A? GetAttributeBy<A>(this MemberInfo member, Supplement supp)
+        where A : SupplementAttribute
+            => member.GetCustomAttributes<A>().BySupplement(supp);
 }

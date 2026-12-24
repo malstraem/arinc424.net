@@ -6,9 +6,11 @@ Checks runtime compilation integrity for all supplements.
 public class IntegrityTests
 {
     [Test]
-    public void CheckSupplements()
-    {
-        foreach (var value in Enum.GetValues<Supplement>())
-            _ = Meta424.Create(value);
-    }
+    [Arguments(Supplement.V18)]
+    [Arguments(Supplement.V19)]
+    [Arguments(Supplement.V20)]
+    [Arguments(Supplement.V21)]
+    [Arguments(Supplement.V22)]
+    [Arguments(Supplement.V23)]
+    public Meta424 Check(Supplement supplement) => Meta424.Create(supplement);
 }

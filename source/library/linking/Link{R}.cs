@@ -9,10 +9,16 @@ internal abstract class Link(PropertyInfo property, KeyInfo info, bool isPolymor
 
     protected readonly PropertyInfo property = property;
 
-    protected readonly NullabilityState nullState = new NullabilityInfoContext().Create(property).ReadState;
+    protected readonly NullabilityState @null = new NullabilityInfoContext().Create(property).ReadState;
 
     internal Type Type => property.PropertyType;
 
+    /**<summary>
+    Specifies that the link is actually polymorphic.
+    </summary>
+    <remarks>
+    This also covers cases where an link, which has become polymorphic via new supplement, was previously declared as strongly typed.
+    </remarks>*/
     internal bool IsPolymorph { get; } = isPolymorph;
 }
 

@@ -4,14 +4,13 @@ using System.Reflection;
 namespace Arinc424;
 
 using Linking;
-
 using Processing;
 
 internal static class TypeExtensions
 {
     internal static Type[] Decompose(
         this Type type,
-        Supplement supplement,
+        Supplement supp,
         out Relation[]? relations,
         out IPipeline[]? pipes)
     {
@@ -19,43 +18,43 @@ internal static class TypeExtensions
         Stack<Relation> relationStack = [];
         Stack<IPipeline> pipeStack = [];
 
-        Fill(type, supplement);
+        Fill(type, supp);
 
         pipes = pipeStack.Count > 0 ? [.. pipeStack] : null;
         relations = relationStack.Count > 0 ? [.. relationStack] : null;
 
         return [.. types];
 
-        void Fill(Type type, Supplement supplement)
+        void Fill(Type type, Supplement supp)
         {
             types.Push(type);
 
             foreach (var pipe in type.GetCustomAttributes<PipeAttribute>())
             {
-                if (supplement >= pipe.Start && supplement <= pipe.End)
-                    pipeStack.Push(pipe.GetPipeline(supplement));
+                if (supp >= pipe.Start && supp <= pipe.End)
+                    pipeStack.Push(pipe.GetPipeline(supp));
             }
 
-            var relation = Relation.Create(type, supplement);
+            var relation = Relation.Create(type, supp);
 
             if (relation is not null)
                 relationStack.Push(relation);
 
-            var property = type.GetProperty(nameof(Record424<Record424>.Sequence));
+            var property = type.GetProperty(nameof(Record424<>.Sequence));
 
             if (property is null)
                 return;
 
-            Fill(property.PropertyType.GetElementType()!, supplement);
+            Fill(property.PropertyType.GetElementType()!, supp);
         }
     }
 
     internal static bool TryKeyInfo(
         this Type type,
-        Supplement supplement,
+        Supplement supp,
         [NotNullWhen(true)] out KeyInfo? info)
     {
-        var id = type.GetCustomAttributes<IdAttribute>().BySupplement(supplement);
+        var id = type.GetCustomAttributes<IdAttribute>().Where(x => x is not PortAttribute).BySupplement(supp);
 
         if (id is null)
         {
@@ -64,8 +63,8 @@ internal static class TypeExtensions
         }
         info = id.GetInfo
         (
-            type.GetCustomAttributes<IcaoAttribute>().BySupplement(supplement),
-            type.GetCustomAttributes<PortAttribute>().BySupplement(supplement)
+            type.GetAttributeBy<IcaoAttribute>(supp),
+            type.GetAttributeBy<PortAttribute>(supp)
         );
         return true;
     }

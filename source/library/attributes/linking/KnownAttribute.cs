@@ -12,15 +12,37 @@ Specifies <see cref="IIdentity.Identifier"/> range for strong typed relation.
 internal sealed class KnownAttribute(int left, int right) : LinkAttribute(left, right)
 {
     internal override Link<R> GetLink<R>(
+        Supplement supp,
         PropertyInfo property,
-        Supplement supplement,
         IcaoAttribute? icao,
         PortAttribute? port)
     {
-        var info = GetInfo(property.GetCustomAttributes<IcaoAttribute>().BySupplement(supplement) ?? icao, port);
+        var info = GetInfo(property.GetAttributeBy<IcaoAttribute>(supp) ?? icao, port);
 
-        var type = typeof(Known<,>).MakeGenericType(typeof(R), property.PropertyType);
+        var known = typeof(Known<,>).MakeGenericType(typeof(R), property.PropertyType);
 
-        return (Link<R>)Activator.CreateInstance(type, property, info)!;
+        return (Link<R>)Activator.CreateInstance(known, property, info, false)!;
+    }
+}
+
+/// <inheritdoc/>
+[AttributeUsage(AttributeTargets.Property, AllowMultiple = true)]
+internal sealed class KnownAttribute<T>(int left, int right) : LinkAttribute(left, right)
+    where T : Record424
+{
+    internal override Link<R> GetLink<R>(
+        Supplement supp,
+        PropertyInfo property,
+        IcaoAttribute? icao,
+        PortAttribute? port)
+    {
+        var info = GetInfo(property.GetAttributeBy<IcaoAttribute>(supp) ?? icao, port);
+
+        if (!typeof(T).IsSubclassOf(property.PropertyType)) /// will never be thrown if integrity tests are passed
+            throw new Exception($"Known type '{typeof(T)}' is not compatible with polymorphic {typeof(R).Name}.{property.Name} property.");
+
+        var known = typeof(Known<,>).MakeGenericType(typeof(R), typeof(T));
+
+        return (Link<R>)Activator.CreateInstance(known, property, info, true)!;
     }
 }

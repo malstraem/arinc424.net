@@ -8,8 +8,8 @@ using Linking;
 internal abstract class LinkAttribute(int left, int right) : IdAttribute(left, right)
 {
     internal abstract Link<R> GetLink<R>(
+        Supplement supp,
         PropertyInfo property,
-        Supplement supplement,
         IcaoAttribute? icao,
         PortAttribute? port
     ) where R : Record424;

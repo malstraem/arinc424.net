@@ -48,7 +48,7 @@ public abstract class PathPoint : Fix
     [Field(67, 70), Float(100)]
     public float GlideAngle { get; set; }
 
-    /// <summary> Flight Path Alignment coordinates.</summary>
+    /// <summary>Flight Path Alignment coordinates.</summary>
     [Field(71, 93)]
     public Coordinates AlignmentCoordinates { get; set; }
 
@@ -73,6 +73,7 @@ public abstract class PathPoint : Fix
     </summary>
     <remarks>See section 5.265 and 5.266.</remarks>*/
     [Field(103, 109)]
+    [Decode<ThresholdHeightConverter, Altitude>]
     public Altitude ThresholdHeight { get; set; }
 
     /**<summary>

@@ -2,14 +2,14 @@ namespace Arinc424.Attributes;
 
 /**<summary>
 Specifies that enum values are mapped to characters
-and <see cref="ICharConverter{TType}"/> implementation will be generated.
+and <see cref="ICharConverter{T}"/> implementation will be generated.
 </summary>*/
 [AttributeUsage(AttributeTargets.Enum)]
 internal sealed class CharAttribute : Attribute;
 
 /**<summary>
 Specifies that enum values are mapped to strings or characters (in case of flags)
-and <see cref="IStringConverter{TType}"/> implementation will be generated.
+and <see cref="IStringConverter{T}"/> implementation will be generated.
 </summary>*/
 [AttributeUsage(AttributeTargets.Enum)]
 internal sealed class StringAttribute : Attribute;

@@ -39,7 +39,7 @@ var data = Data424.Create(meta, strings, out var skipped, out var invalid);
 
 ## Build and prerequisites
 
-- .NET 10 SDK
+- .NET 11 SDK
 - `dotnet build`
 
 > [!NOTE]
