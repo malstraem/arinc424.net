@@ -2,8 +2,9 @@
 .idea/
 
 artifacts/
-site/
 testresults/
+
+site/
 
 docs/api/**.yml
 

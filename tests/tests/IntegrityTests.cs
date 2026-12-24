@@ -12,5 +12,5 @@ public class IntegrityTests
     [Arguments(Supplement.V21)]
     [Arguments(Supplement.V22)]
     [Arguments(Supplement.V23)]
-    public Meta424 CheckSupplements(Supplement supplement) => Meta424.Create(supplement);
+    public Meta424 Check(Supplement supplement) => Meta424.Create(supplement);
 }
