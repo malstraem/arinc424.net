@@ -8,11 +8,11 @@ internal abstract class Relation(Type type)
 #pragma warning disable CS8618
     protected Aggregation[] aggregations;
 #pragma warning restore CS8618
-    internal static Relation? Create(Type type, Supplement supplement)
+    internal static Relation? Create(Type type, Supplement supp)
         => (Relation)typeof(Relation<>)
             .MakeGenericType(type)!
                 .GetMethod(nameof(Create), BindingFlags.NonPublic | BindingFlags.Static, [typeof(Supplement)])!
-                    .Invoke(null, [supplement])!;
+                    .Invoke(null, [supp])!;
 
     internal void Aggregate(Builds builds)
     {
@@ -27,18 +27,17 @@ internal abstract class Relation(Type type)
     internal abstract Link[] Links { get; }
 }
 
-internal sealed class Relation<R>(Link<R>[] links)
-    : Relation(typeof(R))
-        where R : Record424
+internal sealed class Relation<R>(Link<R>[] links) : Relation(typeof(R))
+    where R : Record424
 {
     private readonly Link<R>[] links = links;
 
-    internal static Relation? Create(Supplement supplement)
+    internal static Relation? Create(Supplement supp)
     {
         var type = typeof(R);
 
-        var port = type.GetCustomAttributes<PortAttribute>().BySupplement(supplement);
-        var icao = type.GetCustomAttributes<IcaoAttribute>().BySupplement(supplement);
+        var port = type.GetAttributeBy<PortAttribute>(supp);
+        var icao = type.GetAttributeBy<IcaoAttribute>(supp);
 
         List<Link<R>> links = [];
 
@@ -49,15 +48,15 @@ internal sealed class Relation<R>(Link<R>[] links)
             if (property.PropertyType == typeof(Ground.Port) || property.PropertyType.IsSubclassOf(typeof(Ground.Port)))
             {
                 port ??= property.GetCustomAttribute<PortAttribute>();
-                links.Add(port!.GetLink<R>(property, supplement, icao!, null));
+                links.Add(port!.GetLink<R>(supp, property, icao, null));
                 continue;
             }
 
-            var link = property.GetCustomAttributes<LinkAttribute>().BySupplement(supplement);
+            var link = property.GetAttributeBy<LinkAttribute>(supp);
 
             if (link is not null)
             {
-                links.Add(link.GetLink<R>(property, supplement, icao, port));
+                links.Add(link.GetLink<R>(supp, property, icao, port));
             }
             else if (property.DeclaringType == type && property.GetCustomAttribute<ManyAttribute>() is not null)
             {
@@ -74,7 +73,7 @@ internal sealed class Relation<R>(Link<R>[] links)
     {
         Queue<Diagnostic> diagnostics = [];
 
-        foreach (var build in Unsafe.As<Queue<Build<R>>>(builds)) /* guarantee by design */
+        foreach (var build in Unsafe.As<Queue<Build<R>>>(builds)) /// guarantee by design
         {
             foreach (var link in links)
             {

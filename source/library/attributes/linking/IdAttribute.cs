@@ -4,7 +4,7 @@ namespace Arinc424.Attributes;
 Specifies <see cref="IIdentity.Identifier"/> range.
 </summary>
 <inheritdoc/>*/
-[AttributeUsage(AttributeTargets.Class)]
+[AttributeUsage(AttributeTargets.Class, AllowMultiple = true, Inherited = true)]
 internal class IdAttribute(int left, int right) : RangeAttribute(left, right)
 {
     internal KeyInfo GetInfo(IcaoAttribute? icao, PortAttribute? port)

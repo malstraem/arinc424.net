@@ -5,14 +5,11 @@ namespace Arinc424.Building;
 internal class BuildInfo<R>
     where R : Record424
 {
-    private static IndexAssignment<R> GetAssignment(
-        Supplement supplement,
-        PropertyInfo property,
-        int index)
+    private static IndexAssignment<R> GetAssignment(Supplement supp, PropertyInfo property, int index)
     {
         // prefer transform attached to the property
-        if (!property.TryAttribute<R, TransformAttribute>(supplement, out var transform))
-            _ = property.PropertyType.TryAttribute<R, TransformAttribute>(supplement, out transform);
+        if (!property.TryAttribute<R, TransformAttribute>(supp, out var transform))
+            _ = property.PropertyType.TryAttribute<R, TransformAttribute>(supp, out transform);
 
         return transform is not null
             ? (IndexAssignment<R>)Activator.CreateInstance(
@@ -24,19 +21,16 @@ internal class BuildInfo<R>
             : new CharAssignment<R>(property, index)!;
     }
 
-    private static RangeAssignment<R> GetAssignment(
-        PropertyInfo property,
-        Supplement supplement,
-        Range range)
+    private static RangeAssignment<R> GetAssignment(Supplement supp, PropertyInfo property, Range range)
     {
         var type = Nullable.GetUnderlyingType(property.PropertyType) ?? property.PropertyType;
 
         // prefer decode attached to the property
-        if (!property.TryAttribute<R, DecodeAttribute>(supplement, out var decode))
+        if (!property.TryAttribute<R, DecodeAttribute>(supp, out var decode))
         {
             var propType = type.IsArray ? type.GetElementType()! : type;
 
-            _ = propType.TryAttribute<R, DecodeAttribute>(supplement, out decode);
+            _ = propType.TryAttribute<R, DecodeAttribute>(supp, out decode);
         }
         return decode is not null
             ? type.IsArray
@@ -56,19 +50,19 @@ internal class BuildInfo<R>
             : new StringAssignment<R>(property, range);
     }
 
-    internal BuildInfo(Supplement supplement)
+    internal BuildInfo(Supplement supp)
     {
         List<Assignment<R>> assignments = [];
 
         foreach (var property in typeof(R).GetProperties())
         {
-            if (property.TryAttribute<R, CharacterAttribute>(supplement, out var character))
+            if (property.TryAttribute<R, CharacterAttribute>(supp, out var character))
             {
-                assignments.Add(GetAssignment(supplement, property, character.Index));
+                assignments.Add(GetAssignment(supp, property, character.Index));
             }
-            else if (property.TryAttribute<R, FieldAttribute>(supplement, out var field))
+            else if (property.TryAttribute<R, FieldAttribute>(supp, out var field))
             {
-                assignments.Add(GetAssignment(property, supplement, field.Range));
+                assignments.Add(GetAssignment(supp, property, field.Range));
             }
         }
         Assignments = [.. assignments];

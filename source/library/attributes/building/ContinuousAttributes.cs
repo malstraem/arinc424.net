@@ -11,7 +11,7 @@ Specifies the index of <c>Continuation Record Number (CONT NR)</c>
 within an <c>ARINC-424</c> string. Default is 22.
 </summary>
 <inheritdoc/>*/
-[AttributeUsage(AttributeTargets.Class, Inherited = true)]
+[AttributeUsage(AttributeTargets.Class, AllowMultiple = true, Inherited = true)]
 internal sealed class ContinuousAttribute(int index = 22) : IndexAttribute(index);
 
 /**<summary>

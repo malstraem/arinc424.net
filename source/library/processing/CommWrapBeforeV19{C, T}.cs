@@ -2,7 +2,7 @@ namespace Arinc424.Processing;
 
 using Comms;
 
-internal sealed class CommWrapBeforeV19<C, T>(Supplement supplement) : Wrap<C, T>(supplement)
+internal sealed class CommWrapBeforeV19<C, T>(Supplement supp) : Wrap<C, T>(supp)
     where C : Communication<T>, new()
     where T : Transmitter
 {

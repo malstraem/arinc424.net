@@ -6,7 +6,7 @@ internal abstract class AltitudeConverter : IStringConverter<Altitude>
     {
         "NOTAM" => new Altitude(0, AltitudeUnit.Notam),
         "UNKNN" => new Altitude(0, AltitudeUnit.Unknown),
-        "UNLTD" => new Altitude(int.MaxValue, AltitudeUnit.Unlimited),
+        "UNLTD" => new Altitude(float.PositiveInfinity, AltitudeUnit.Unlimited),
         "NESTB" or "NOTSP" => new Altitude(0, AltitudeUnit.Unspecified),
 
         _ when @string[..3] is "GND" => new Altitude(0, AltitudeUnit.Ground),

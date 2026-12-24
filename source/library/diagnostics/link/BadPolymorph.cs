@@ -2,7 +2,7 @@ namespace Arinc424;
 
 /**<summary>
 Says that characters in <see cref="BadLink.Info"/> ranges and <see cref="Indices"/>
-is invalid polymorph relation.
+is invalid polymorphic relation.
 </summary>*/
 public sealed record BadPolymorph : BadLink
 {

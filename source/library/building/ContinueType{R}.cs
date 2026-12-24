@@ -7,23 +7,23 @@ How an entity (continuation record) should be created and processed.
 </summary>*/
 internal abstract class ContinueType
 {
-    internal static ContinueType Create(Type type, Supplement supplement)
+    internal static ContinueType Create(Type type, Supplement supp)
     {
         var constructor = typeof(ContinueType<>)
             .MakeGenericType(type)
                 .GetConstructor([typeof(Supplement)])!;
 
-        return (ContinueType)constructor.Invoke([supplement]);
+        return (ContinueType)constructor.Invoke([supp]);
     }
 
     internal abstract Queue<Build> Build(Queue<string> strings);
 }
 
-internal class ContinueType<R>(Supplement supplement)
+internal class ContinueType<R>(Supplement supp)
     : ContinueType
         where R : Record424
 {
-    private readonly BuildInfo<R> info = new(supplement);
+    private readonly BuildInfo<R> info = new(supp);
 
     internal override Queue<Build> Build(Queue<string> strings)
     {

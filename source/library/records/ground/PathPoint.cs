@@ -48,7 +48,7 @@ public abstract class PathPoint : Fix
     [Field(67, 70), Float(100)]
     public float GlideAngle { get; set; }
 
-    /// <summary> Flight Path Alignment coordinates.</summary>
+    /// <summary>Flight Path Alignment coordinates.</summary>
     [Field(71, 93)]
     public Coordinates AlignmentCoordinates { get; set; }
 

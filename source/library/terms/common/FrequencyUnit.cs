@@ -33,7 +33,7 @@ public enum FrequencyUnit : byte
     </summary>*/
     [Map('T')] VeryHighSpacing25,
     /**<summary>
-    Very High Frequency (30,000 kHz to 200 MHz) Non-standard spacing.
+    Very High Frequency (30,000 kHz to 200 MHz). Non-standard spacing.
     </summary>*/
     [Map('V')] VeryHighNonStandardSpacing,
     /**<summary>

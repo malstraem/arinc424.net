@@ -9,7 +9,7 @@ internal static class MemberExtensions
 {
     internal static bool TryAttribute<R, A>(
         this MemberInfo member,
-        Supplement supplement,
+        Supplement supp,
         [NotNullWhen(true)] out A? chosen
     )
         where R : Record424
@@ -32,17 +32,21 @@ internal static class MemberExtensions
             else if (!attribute.IsTarget)
                 nontarget.Add(attribute);
         }
-        chosen = (target is [] ? nontarget : target).BySupplement(supplement);
+        chosen = (target is [] ? nontarget : target).BySupplement(supp);
 
         return chosen is not null;
     }
 
-    internal static A? BySupplement<A>(this IEnumerable<A> attributes, Supplement supplement)
+    internal static A? BySupplement<A>(this IEnumerable<A> attributes, Supplement supp)
         where A : SupplementAttribute
     {
-        var attribute = attributes.FirstOrDefault(x => x.Start >= supplement)
-            ?? attributes.LastOrDefault(x => x.Start < supplement && x.End >= supplement);
+        var attribute = attributes.FirstOrDefault(x => x.Start >= supp)
+                     ?? attributes.LastOrDefault(x => x.Start < supp && x.End >= supp);
 
         return attribute;
     }
+
+    internal static A? GetAttributeBy<A>(this MemberInfo member, Supplement supp)
+        where A : SupplementAttribute
+            => member.GetCustomAttributes<A>().BySupplement(supp);
 }

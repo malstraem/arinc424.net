@@ -17,11 +17,11 @@ internal abstract class RecordType(
 )
     : BaseType(composition, sections, relations)
 {
-    private static RecordType Create(Type type, Supplement supplement)
+    private static RecordType Create(Type type, Supplement supp)
     {
-        var composition = type.Decompose(supplement, out var relations, out var pipes);
+        var composition = type.Decompose(supp, out var relations, out var pipes);
 
-        var continuations = Continuations.Create(composition.First(), composition.Last(), supplement);
+        var continuations = Continuations.Create(composition.First(), composition.Last(), supp);
 
         // take only top level section attributes
         var sections = type.GetCustomAttributes<SectionAttribute>(false).ToArray();
@@ -37,12 +37,12 @@ internal abstract class RecordType(
             typeof(IPipeline[])
         ])!;
         return (RecordType)constructor
-            .Invoke([supplement, composition, relations, continuations, sections, pipes]);
+            .Invoke([supp, composition, relations, continuations, sections, pipes]);
     }
 
-    internal static RecordType Create<R>(Supplement supplement)
+    internal static RecordType Create<R>(Supplement supp)
         where R : Record424
-            => Create(typeof(R), supplement);
+            => Create(typeof(R), supp);
 
     internal abstract Queue<Build> Build(Queue<string> strings);
 
@@ -51,7 +51,7 @@ internal abstract class RecordType(
 
 /// <inheritdoc cref="RecordType"/>
 internal sealed class RecordType<R>(
-    Supplement supplement,
+    Supplement supp,
     Type[] composition,
     Relation[]? relations,
     Continuations? continuations,
@@ -61,7 +61,7 @@ internal sealed class RecordType<R>(
     : RecordType(composition, relations, sections, pipes)
         where R : Record424
 {
-    private readonly BuildInfo<R> info = new(supplement);
+    private readonly BuildInfo<R> info = new(supp);
 
     private readonly Continuations? continuations = continuations;
 

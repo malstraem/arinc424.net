@@ -3,13 +3,13 @@ namespace Arinc424.Processing;
 using Airspace;
 using Building;
 
-internal class ControlledConcatenate(Supplement supplement)
+internal class ControlledConcatenate(Supplement supp)
     : IPipeline<ControlledSpace, Controlled>
 {
     /// <summary><see cref="Space{V}.Name"/> range.</summary>
     private readonly Range range = 93..123;
 
-    private readonly BuildInfo<ControlledSpace> info = new(supplement);
+    private readonly BuildInfo<ControlledSpace> info = new(supp);
 
     public Queue<Build<ControlledSpace>> Process(Queue<Build<Controlled>> builds)
     {

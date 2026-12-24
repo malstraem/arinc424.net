@@ -144,10 +144,10 @@ internal class Parser424
         Parallel.ForEach(relations, x => x.Aggregate(aggregation));
 #else
         foreach (var relation in relations)
-            relation.Link(aggregate[relation.Type], unique, meta);
+            relation.Link(aggregation[relation.Type], unique, meta);
 
         foreach (var relation in relations)
-            relation.Aggregate(aggregate);
+            relation.Aggregate(aggregation);
 #endif
     }
 
